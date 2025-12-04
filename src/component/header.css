@@ -1,0 +1,411 @@
+/* Header wrapper with premium glass effect */
+.header-wrapper {
+  width: 100%;
+  height: 72px;
+  background: rgba(17, 24, 39, 0.92);
+  border-bottom-color: rgba(74, 108, 247, 0.2);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  display: flex;
+  padding: 0 48px;
+  align-items: center;
+  /* border-bottom: 1px solid rgba(74, 108, 247, 0.08); */
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.03), 0 4px 12px rgba(74, 108, 247, 0.04);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Add subtle shadow on scroll */
+.header-wrapper::after {
+  content: "";
+  position: absolute;
+  bottom: -8px;
+  left: 0;
+  right: 0;
+  height: 8px;
+  background: linear-gradient(to bottom, rgba(0, 0, 0, 0.02), transparent);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+}
+
+.header-wrapper:hover::after {
+  opacity: 1;
+}
+
+/* Logo container with enhanced interaction */
+.logo-container {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  padding: 8px 12px;
+  border-radius: 12px;
+  margin-left: -12px;
+  position: relative;
+  z-index: 2;
+}
+
+.logo-container::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 12px;
+  /* background: linear-gradient(
+    135deg,
+    rgba(74, 109, 247, 0.205),
+    rgba(91, 58, 237, 0.137)
+  ); */
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+/* .logo-container:hover {
+  transform: translateY(-2px);
+} */
+
+.logo-container:hover::before {
+  opacity: 1;
+}
+
+.logo-container:active {
+  transform: translateY(0px);
+}
+
+/* Logo with enhanced shadow */
+.logo {
+  height: 42px;
+  filter: drop-shadow(0 2px 8px rgba(74, 108, 247, 0.15));
+  transition: all 0.3s ease;
+  position: relative;
+  z-index: 1;
+}
+
+.logo-container:hover .logo {
+  filter: drop-shadow(0 4px 12px rgba(74, 108, 247, 0.25));
+  transform: scale(1.02);
+}
+
+/* Title with gradient effect */
+.title {
+  font-size: 24px;
+  font-weight: 700 !important;
+  margin: 0;
+  position: relative;
+  z-index: 1;
+}
+
+.title h2 {
+  background: linear-gradient(135deg, #f3f4f6 0%, #e5e7eb 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+
+  margin: 0;
+  font-weight: 700;
+  /* background: linear-gradient(135deg, #1a1a1a 0%, #374151 100%); */
+  /* -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text; */
+  letter-spacing: -0.03em;
+  transition: all 0.3s ease;
+}
+
+.logo-container:hover .title h2 {
+  /* background: linear-gradient(135deg, #4a6cf7 0%, #7c3aed 100%); */
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Navigation menu with modern styling */
+.top-nav {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100%;
+  border-bottom: none !important;
+  background-color: transparent !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  gap: 8px;
+}
+
+/* Menu items with premium styling */
+.top-nav .ant-menu-item {
+  color: #d2dbe9 !important;
+
+  margin: 0 !important;
+  padding: 10px 24px !important;
+  border-radius: 10px !important;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+  /* color: #4b5563 !important; */
+  font-size: 15px !important;
+  font-weight: 500 !important;
+  border-bottom: none !important;
+  line-height: 1.5 !important;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Animated background for menu items */
+.top-nav .ant-menu-item::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  /* background: linear-gradient(
+    135deg,
+    rgba(74, 108, 247, 0.06),
+    rgba(124, 58, 237, 0.06)
+  ); */
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  border-radius: 10px;
+}
+
+/* Selected menu item with gradient background */
+.top-nav .ant-menu-item-selected {
+  color: #93b4ff !important;
+
+  /* color: #4a6cf7 !important; */
+  font-weight: 600 !important;
+  /* background: linear-gradient(
+    135deg,
+    rgba(74, 108, 247, 0.08),
+    rgba(124, 58, 237, 0.08)
+  ) !important; */
+  /* box-shadow: 0 2px 8px rgba(74, 108, 247, 0.12),
+    inset 0 1px 0 rgba(255, 255, 255, 0.6); */
+}
+
+.top-nav .ant-menu-item-selected::after {
+  content: "";
+  position: absolute;
+  bottom: 8px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 20px;
+  height: 3px;
+  background: linear-gradient(90deg, #4a6cf7, #7c3aed);
+  border-radius: 2px;
+  box-shadow: 0 2px 4px rgba(74, 108, 247, 0.3);
+}
+
+/* Hover effect for menu items */
+.top-nav .ant-menu-item:hover {
+  color: #93b4ff !important;
+
+  /* color: #4a6cf7 !important; */
+  /* background: rgba(74, 108, 247, 0.06) !important; */
+  transform: translateY(-1px);
+  /* box-shadow: 0 2px 8px rgba(74, 108, 247, 0.08); */
+}
+
+.top-nav .ant-menu-item:hover::before {
+  opacity: 1;
+}
+
+.top-nav .ant-menu-item:active {
+  transform: translateY(0px);
+}
+
+/* Remove default Ant Design borders */
+.top-nav .ant-menu-item::after {
+  display: none !important;
+}
+
+.ant-menu::before,
+.ant-menu-horizontal::after {
+  display: none !important;
+}
+
+/* Smooth transitions for all interactive elements */
+.header-wrapper * {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Tablet responsive */
+@media (max-width: 1024px) {
+  .header-wrapper {
+    padding: 0 32px;
+    height: 68px;
+  }
+
+  .logo {
+    height: 38px;
+  }
+
+  .title {
+    font-size: 22px;
+  }
+
+  .top-nav .ant-menu-item {
+    padding: 8px 20px !important;
+    font-size: 14px !important;
+  }
+
+  .top-nav {
+    gap: 6px;
+  }
+}
+
+/* Mobile responsive */
+@media (max-width: 768px) {
+  .header-wrapper {
+    padding: 0 24px;
+    height: 64px;
+  }
+
+  .logo-container {
+    gap: 10px;
+    padding: 6px 10px;
+  }
+
+  .logo {
+    height: 34px;
+  }
+
+  .title {
+    font-size: 20px;
+  }
+
+  .top-nav {
+    position: static;
+    transform: none;
+    margin-left: auto;
+    gap: 4px;
+  }
+
+  .top-nav .ant-menu-item {
+    padding: 8px 16px !important;
+    font-size: 14px !important;
+  }
+}
+
+/* Small mobile responsive */
+@media (max-width: 640px) {
+  .header-wrapper {
+    padding: 0 16px;
+    height: 60px;
+  }
+
+  .logo-container {
+    gap: 8px;
+    padding: 4px 8px;
+  }
+
+  .logo {
+    height: 30px;
+  }
+
+  .title {
+    font-size: 18px;
+  }
+
+  .title h2 {
+    display: none;
+  }
+
+  .top-nav {
+    gap: 2px;
+  }
+
+  .top-nav .ant-menu-item {
+    padding: 6px 12px !important;
+    font-size: 13px !important;
+    border-radius: 8px !important;
+  }
+
+  .top-nav .ant-menu-item-selected::after {
+    bottom: 6px;
+    width: 16px;
+    height: 2px;
+  }
+}
+
+/* Extra small screens - hide some menu items */
+@media (max-width: 480px) {
+  .header-wrapper {
+    padding: 0 12px;
+  }
+
+  .logo-container {
+    gap: 6px;
+  }
+
+  .top-nav .ant-menu-item {
+    padding: 6px 10px !important;
+    font-size: 12px !important;
+  }
+
+  /* Optionally hide less important menu items on very small screens */
+  .top-nav .ant-menu-item:nth-child(2),
+  .top-nav .ant-menu-item:nth-child(3) {
+    display: none;
+  }
+}
+
+/* Add subtle animation on page load */
+@keyframes slideDown {
+  from {
+    transform: translateY(-100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+.header-wrapper {
+  animation: slideDown 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Accessibility improvements */
+.top-nav .ant-menu-item:focus-visible {
+  outline: 2px solid #4a6cf7;
+  outline-offset: 2px;
+}
+
+.logo-container:focus-visible {
+  outline: 2px solid #4a6cf7;
+  outline-offset: 4px;
+  border-radius: 12px;
+}
+
+/* Dark mode support (optional - can be activated with a class) */
+/* @media (prefers-color-scheme: dark) {
+  .header-wrapper {
+    background: rgba(17, 24, 39, 0.92);
+    border-bottom-color: rgba(74, 108, 247, 0.2);
+  }
+
+  .title h2 {
+    background: linear-gradient(135deg, #f3f4f6 0%, #e5e7eb 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .top-nav .ant-menu-item {
+    color: #d2dbe9 !important;
+  }
+
+  .top-nav .ant-menu-item-selected {
+    color: #93b4ff !important;
+  }
+
+  .top-nav .ant-menu-item:hover {
+    color: #93b4ff !important;
+  }
+} */
+/* -----------------------------
+    End of Header Component Styles
+  --------------------------------*/
